@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Ziane School</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="icon" href="/assets/ziane school (2).jpg" type="image/png">
+    <script src="js/main.js"></script>
+
+</head>
+<body>
+    <!-- Teacher Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h1>Ziane School - Teacher Panel</h1>
+                </div>
+                <div class="user-info">
+                    <div class="user-details">
+                        <span id="teacherUserName" class="user-name"></span>
+                        <span class="user-role">Teacher</span>
+                    </div>
+                    <button id="teacherLogout" class="btn btn-outline">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-content">
+        <div class="container">
+            <!-- Welcome Section -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Welcome back, <span id="teacherWelcomeName"></span>!</h2>
+                    <p>Here's your class overview and student management tools.</p>
+                </div>
+                <div class="class-info">
+                    <div class="class-badge">
+                        <i class="fas fa-users"></i>
+                        <span>Class: <strong>Mathematics 10-A</strong></span>
+                    </div>
+                    <div class="date-info">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalStudents">24</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="presentToday">22</div>
+                        <div class="stat-label">Present Today</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="assignmentsDue">3</div>
+                        <div class="stat-label">Assignments Due</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">87%</div>
+                        <div class="stat-label">Class Average</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Navigation -->
+            <div class="dashboard-nav">
+                <div class="nav-tabs">
+                    <div class="nav-tab active" data-tab="students">
+                        <i class="fas fa-user-graduate"></i>
+                        My Students
+                    </div>
+                    <div class="nav-tab" data-tab="attendance">
+                        <i class="fas fa-calendar-check"></i>
+                        Attendance
+                    </div>
+                    <div class="nav-tab" data-tab="grades">
+                        <i class="fas fa-chart-bar"></i>
+                        Grades
+                    </div>
+                    <div class="nav-tab" data-tab="assignments">
+                        <i class="fas fa-tasks"></i>
+                        Assignments
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Main Content -->
+            <div class="dashboard-main">
+                <!-- Students Tab -->
+                <div id="studentsTab" class="tab-content active">
+                    <div class="tab-header">
+                        <h2>Student Management</h2>
+                        <div class="tab-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Add Note
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="filters">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="studentSearch" placeholder="Search students...">
+                        </div>
+                        <select id="performanceFilter">
+                            <option value="">All Performance</option>
+                            <option value="excellent">Excellent</option>
+                            <option value="good">Good</option>
+                            <option value="average">Average</option>
+                            <option value="needs-improvement">Needs Improvement</option>
+                        </select>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table id="teacherStudentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Attendance</th>
+                                    <th>Average Grade</th>
+                                    <th>Performance</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacherStudentsTableBody">
+                                <!-- Student data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Attendance Tab -->
+                <div id="attendanceTab" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Attendance Management</h2>
+                        <div class="tab-actions">
+                            <button class="btn btn-primary" id="markAttendanceBtn">
+                                <i class="fas fa-check-circle"></i> Mark Today's Attendance
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="attendance-calendar">
+                        <div class="calendar-header">
+                            <button class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+                            <h3>October 2023</h3>
+                            <button class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="calendar-grid">
+                            <!-- Calendar will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="attendance-summary">
+                        <h3>Attendance Summary</h3>
+                        <div class="summary-cards">
+                            <div class="summary-card present">
+                                <div class="summary-value">94%</div>
+                                <div class="summary-label">Present</div>
+                            </div>
+                            <div class="summary-card absent">
+                                <div class="summary-value">4%</div>
+                                <div class="summary-label">Absent</div>
+                            </div>
+                            <div class="summary-card late">
+                                <div class="summary-value">2%</div>
+                                <div class="summary-label">Late</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grades Tab -->
+                <div id="gradesTab" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Grade Management</h2>
+                        <div class="tab-actions">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Add Grade
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="grades-overview">
+                        <div class="grade-distribution">
+                            <h3>Grade Distribution</h3>
+                            <div class="distribution-chart">
+                                <!-- Grade distribution visualization -->
+                                <div class="grade-bar">
+                                    <div class="grade-label">A (90-100)</div>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" style="width: 25%"></div>
+                                    </div>
+                                    <div class="grade-count">6 students</div>
+                                </div>
+                                <div class="grade-bar">
+                                    <div class="grade-label">B (80-89)</div>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" style="width: 45%"></div>
+                                    </div>
+                                    <div class="grade-count">11 students</div>
+                                </div>
+                                <div class="grade-bar">
+                                    <div class="grade-label">C (70-79)</div>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" style="width: 20%"></div>
+                                    </div>
+                                    <div class="grade-count">5 students</div>
+                                </div>
+                                <div class="grade-bar">
+                                    <div class="grade-label">D (60-69)</div>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" style="width: 8%"></div>
+                                    </div>
+                                    <div class="grade-count">2 students</div>
+                                </div>
+                                <div class="grade-bar">
+                                    <div class="grade-label">F (Below 60)</div>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" style="width: 2%"></div>
+                                    </div>
+                                    <div class="grade-count">0 students</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="recent-grades">
+                            <h3>Recent Grade Entries</h3>
+                            <div class="grade-list">
+                                <div class="grade-item">
+                                    <div class="grade-info">
+                                        <div class="assignment-name">Algebra Quiz #3</div>
+                                        <div class="assignment-date">Oct 15, 2023</div>
+                                    </div>
+                                    <div class="grade-actions">
+                                        <span class="grade-average">Class Avg: 82%</span>
+                                        <button class="btn btn-sm btn-outline">View Details</button>
+                                    </div>
+                                </div>
+                                <div class="grade-item">
+                                    <div class="grade-info">
+                                        <div class="assignment-name">Geometry Test</div>
+                                        <div class="assignment-date">Oct 8, 2023</div>
+                                    </div>
+                                    <div class="grade-actions">
+                                        <span class="grade-average">Class Avg: 76%</span>
+                                        <button class="btn btn-sm btn-outline">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assignments Tab -->
+                <div id="assignmentsTab" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Assignment Management</h2>
+                        <div class="tab-actions">
+                            <button class="btn btn-primary" id="createAssignmentBtn">
+                                <i class="fas fa-plus"></i> Create Assignment
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="assignments-container">
+                        <div class="assignment-filters">
+                            <div class="filter-group">
+                                <label>Status:</label>
+                                <select>
+                                    <option>All Assignments</option>
+                                    <option>Active</option>
+                                    <option>Completed</option>
+                                    <option>Graded</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Sort by:</label>
+                                <select>
+                                    <option>Due Date</option>
+                                    <option>Assignment Name</option>
+                                    <option>Status</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="assignments-list">
+                            <div class="assignment-card">
+                                <div class="assignment-header">
+                                    <h4>Algebra Problem Set #5</h4>
+                                    <span class="due-date due-soon">Due: Oct 20, 2023</span>
+                                </div>
+                                <div class="assignment-details">
+                                    <div class="detail">
+                                        <i class="fas fa-users"></i>
+                                        <span>24/24 Students Submitted</span>
+                                    </div>
+                                    <div class="detail">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>18/24 Graded</span>
+                                    </div>
+                                </div>
+                                <div class="assignment-actions">
+                                    <button class="btn btn-sm btn-primary">Grade Submissions</button>
+                                    <button class="btn btn-sm btn-outline">View Details</button>
+                                </div>
+                            </div>
+                            
+                            <div class="assignment-card">
+                                <div class="assignment-header">
+                                    <h4>Geometry Proofs Assignment</h4>
+                                    <span class="due-date">Due: Oct 25, 2023</span>
+                                </div>
+                                <div class="assignment-details">
+                                    <div class="detail">
+                                        <i class="fas fa-users"></i>
+                                        <span>18/24 Students Submitted</span>
+                                    </div>
+                                    <div class="detail">
+                                        <i class="fas fa-clock"></i>
+                                        <span>6 Students Pending</span>
+                                    </div>
+                                </div>
+                                <div class="assignment-actions">
+                                    <button class="btn btn-sm btn-primary">Grade Submissions</button>
+                                    <button class="btn btn-sm btn-outline">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mark Attendance Modal -->
+    <div id="attendanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Mark Attendance - <span id="attendanceDate"></span></h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="attendance-actions">
+                    <button class="btn btn-outline" id="markAllPresent">Mark All Present</button>
+                    <button class="btn btn-outline" id="markAllAbsent">Mark All Absent</button>
+                </div>
+                <div class="attendance-list">
+                    <!-- Attendance list will be populated here -->
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-outline" id="cancelAttendance">Cancel</button>
+                    <button class="btn btn-primary" id="saveAttendance">Save Attendance</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/teacher.js"></script>
+</body>
+</html>

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Ziane School</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/registration.css">
+    <link rel="icon" href="/assets/ziane school (2).jpg" type="image/png">
+    <script src="js/main.js"></script>
+
+</head>
+<body>
+    <!-- Student Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-user-graduate"></i>
+                    <h1>Ziane School - Student Portal</h1>
+                </div>
+                <div class="user-info">
+                    <div class="user-details">
+                        <span id="studentUserName" class="user-name"></span>
+                        <span class="user-role">Student</span>
+                    </div>
+                    <button id="studentLogout" class="btn btn-outline">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-content">
+        <div class="container">
+            <!-- Welcome Section -->
+            <div class="welcome-banner student-welcome">
+                <div class="welcome-content">
+                    <div class="welcome-text">
+                        <h2>Welcome, <span id="studentWelcomeName"></span>!</h2>
+                        <p>Complete your registration to access all student resources and features.</p>
+                    </div>
+                    <div class="registration-status-card">
+                        <div class="status-header">
+                            <i class="fas fa-clipboard-check"></i>
+                            <h3>Registration Status</h3>
+                        </div>
+                        <div class="status-content">
+                            <div class="completion-badge completed">
+                                <span class="badge-text">Complete</span>
+                                <span class="badge-percent">100%</span>
+                            </div>
+                            <p>Last updated: <span class="update-date">Oct 15, 2023</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registration Progress -->
+            <div class="registration-progress-container">
+                <div class="progress-header">
+                    <h3>Registration Progress</h3>
+                    <div class="progress-stats">
+                        <span class="steps-completed">4/4 Steps Completed</span>
+                        <span class="progress-percent">100%</span>
+                    </div>
+                </div>
+                
+                <div class="progress-steps">
+                    <div class="progress-step completed current">
+                        <div class="step-number">1</div>
+                        <div class="step-info">
+                            <div class="step-title">Personal Information</div>
+                            <div class="step-status">Completed</div>
+                        </div>
+                        <i class="fas fa-check"></i>
+                    </div>
+                    
+                    <div class="progress-step completed">
+                        <div class="step-number">2</div>
+                        <div class="step-info">
+                            <div class="step-title">Contact Details</div>
+                            <div class="step-status">Completed</div>
+                        </div>
+                        <i class="fas fa-check"></i>
+                    </div>
+                    
+                    <div class="progress-step completed">
+                        <div class="step-number">3</div>
+                        <div class="step-info">
+                            <div class="step-title">Academic Information</div>
+                            <div class="step-status">Completed</div>
+                        </div>
+                        <i class="fas fa-check"></i>
+                    </div>
+                    
+                    <div class="progress-step completed">
+                        <div class="step-number">4</div>
+                        <div class="step-info">
+                            <div class="step-title">Documents Upload</div>
+                            <div class="step-status">Completed</div>
+                        </div>
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Navigation -->
+            <div class="dashboard-nav">
+                <div class="nav-tabs">
+                    <div class="nav-tab active" data-tab="registration">
+                        <i class="fas fa-clipboard-list"></i>
+                        Registration
+                    </div>
+                    <div class="nav-tab" data-tab="schedule">
+                        <i class="fas fa-calendar-alt"></i>
+                        Class Schedule
+                    </div>
+                    <div class="nav-tab" data-tab="grades">
+                        <i class="fas fa-chart-bar"></i>
+                        Grades & Progress
+                    </div>
+                    <div class="nav-tab" data-tab="resources">
+                        <i class="fas fa-book"></i>
+                        Learning Resources
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Main Content -->
+            <div class="dashboard-main">
+                <!-- Registration Tab - Redesigned -->
+                <div id="registrationTab" class="tab-content active">
+                    <div class="registration-container">
+                        <!-- Form Navigation Sidebar -->
+                        <div class="form-sidebar">
+                            <div class="sidebar-header">
+                                <h4>Registration Sections</h4>
+                            </div>
+                            <nav class="form-nav">
+                                <a href="#personal" class="nav-item active" data-section="personal">
+                                    <i class="fas fa-user"></i>
+                                    <span>Personal Info</span>
+                                    <i class="fas fa-check checkmark"></i>
+                                </a>
+                                <a href="#contact" class="nav-item" data-section="contact">
+                                    <i class="fas fa-address-book"></i>
+                                    <span>Contact Details</span>
+                                    <i class="fas fa-check checkmark"></i>
+                                </a>
+                                <a href="#academic" class="nav-item" data-section="academic">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>Academic Info</span>
+                                    <i class="fas fa-check checkmark"></i>
+                                </a>
+                                <a href="#documents" class="nav-item" data-section="documents">
+                                    <i class="fas fa-file-upload"></i>
+                                    <span>Documents</span>
+                                    <i class="fas fa-check checkmark"></i>
+                                </a>
+                                <a href="#review" class="nav-item" data-section="review">
+                                    <i class="fas fa-eye"></i>
+                                    <span>Review & Submit</span>
+                                </a>
+                            </nav>
+                        </div>
+
+                        <!-- Form Content -->
+                        <div class="form-content">
+                            <form id="studentRegistrationForm" class="multi-step-form">
+                                <!-- Personal Information Section -->
+                                <section id="personal-section" class="form-section active">
+                                    <div class="section-header">
+                                        <div class="section-icon">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <div class="section-title">
+                                            <h3>Personal Information</h3>
+                                            <p>Tell us about yourself</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="firstName">
+                                                First Name
+                                                <span class="required">*</span>
+                                            </label>
+                                            <input type="text" id="firstName" value="Ahmed" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="lastName">
+                                                Last Name
+                                                <span class="required">*</span>
+                                            </label>
+                                            <input type="text" id="lastName" value="Ziane" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="dateOfBirth">
+                                                Date of Birth
+                                                <span class="required">*</span>
+                                            </label>
+                                            <input type="date" id="dateOfBirth" value="2007-05-15" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="gender">
+                                                Gender
+                                                <span class="required">*</span>
+                                            </label>
+                                            <select id="gender" required>
+                                                <option value="male" selected>Male</option>
+                                                <option value="female">Female</option>
+                                                <option value="other">Other</option>
+                                                <option value="prefer-not-to-say">Prefer not to say</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group full-width">
+                                            <label for="nationality">Nationality</label>
+                                            <input type="text" id="nationality" value="Moroccan">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-outline next-section" data-next="contact">
+                                            Next: Contact Details <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </section>
+
+                                <!-- Contact Information Section -->
+                                <section id="contact-section" class="form-section">
+                                    <div class="section-header">
+                                        <div class="section-icon">
+                                            <i class="fas fa-address-book"></i>
+                                        </div>
+                                        <div class="section-title">
+                                            <h3>Contact Information</h3>
+                                            <p>How can we reach you?</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="email">
+                                                Email Address
+                                                <span class="required">*</span>
+                                            </label>
+                                            <input type="email" id="email" value="ahmed.ziane@student.zianeschool.com" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="phone">
+                                                Phone Number
+                                                <span class="required">*</span>
+                                            </label>
+                                            <input type="tel" id="phone" value="+212 6 12 34 56 78" required>
+                                        </div>
+                                        <div class="form-group full-width">
+                                            <label for="address">
+                                                Home Address
+                                                <span class="required">*</span>
+                                            </label>
+                                            <input type="text" id="address" value="123 Education Street, Casablanca" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="section-divider">
+                                        <span>Parent/Guardian Information</span>
+                                    </div>
+
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="parentName">
+                                                Parent Name
+                                                <span class="required">*</span>
+                                            </label>
+                                            <input type="text" id="parentName" value="Mohammed Ziane" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="parentPhone">
+                                                Parent Phone
+                                                <span class="required">*</span>
+                                            </label>
+                                            <input type="tel" id="parentPhone" value="+212 6 98 76 54 32" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="parentEmail">Parent Email</label>
+                                            <input type="email" id="parentEmail" value="m.ziane@email.com">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="relationship">Relationship</label>
+                                            <select id="relationship">
+                                                <option value="father" selected>Father</option>
+                                                <option value="mother">Mother</option>
+                                                <option value="guardian">Guardian</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-outline prev-section" data-prev="personal">
+                                            <i class="fas fa-arrow-left"></i> Previous
+                                        </button>
+                                        <button type="button" class="btn btn-primary next-section" data-next="academic">
+                                            Next: Academic Info <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </section>
+
+                                <!-- Academic Information Section -->
+                                <section id="academic-section" class="form-section">
+                                    <div class="section-header">
+                                        <div class="section-icon">
+                                            <i class="fas fa-graduation-cap"></i>
+                                        </div>
+                                        <div class="section-title">
+                                            <h3>Academic Information</h3>
+                                            <p>Your educational background</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="gradeLevel">
+                                                Grade Level
+                                                <span class="required">*</span>
+                                            </label>
+                                            <select id="gradeLevel" required>
+                                                <option value="9">9th Grade</option>
+                                                <option value="10" selected>10th Grade</option>
+                                                <option value="11">11th Grade</option>
+                                                <option value="12">12th Grade</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="section">
+                                                Section
+                                                <span class="required">*</span>
+                                            </label>
+                                            <select id="section" required>
+                                                <option value="A" selected>Section A</option>
+                                                <option value="B">Section B</option>
+                                                <option value="C">Section C</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group full-width">
+                                            <label for="previousSchool">Previous School</label>
+                                            <input type="text" id="previousSchool" value="Ibn Khaldoun Middle School">
+                                        </div>
+                                    </div>
+
+                                    <div class="section-divider">
+                                        <span>Course Selection</span>
+                                    </div>
+
+                                    <div class="course-selection">
+                                        <div class="course-category">
+                                            <h4>Core Subjects</h4>
+                                            <div class="course-list">
+                                                <label class="course-checkbox">
+                                                    <input type="checkbox" checked disabled>
+                                                    <span class="checkmark"></span>
+                                                    Mathematics
+                                                </label>
+                                                <label class="course-checkbox">
+                                                    <input type="checkbox" checked disabled>
+                                                    <span class="checkmark"></span>
+                                                    Science
+                                                </label>
+                                                <label class="course-checkbox">
+                                                    <input type="checkbox" checked disabled>
+                                                    <span class="checkmark"></span>
+                                                    English
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="course-category">
+                                            <h4>Electives</h4>
+                                            <div class="course-list">
+                                                <label class="course-checkbox">
+                                                    <input type="checkbox" checked>
+                                                    <span class="checkmark"></span>
+                                                    Computer Science
+                                                </label>
+                                                <label class="course-checkbox">
+                                                    <input type="checkbox">
+                                                    <span class="checkmark"></span>
+                                                    Art & Design
+                                                </label>
+                                                <label class="course-checkbox">
+                                                    <input type="checkbox" checked>
+                                                    <span class="checkmark"></span>
+                                                    Physical Education
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-outline prev-section" data-prev="contact">
+                                            <i class="fas fa-arrow-left"></i> Previous
+                                        </button>
+                                        <button type="button" class="btn btn-primary next-section" data-next="documents">
+                                            Next: Documents <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </section>
+
+                                <!-- Documents Section -->
+                                <section id="documents-section" class="form-section">
+                                    <div class="section-header">
+                                        <div class="section-icon">
+                                            <i class="fas fa-file-upload"></i>
+                                        </div>
+                                        <div class="section-title">
+                                            <h3>Required Documents</h3>
+                                            <p>Upload the necessary files</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="documents-grid">
+                                        <div class="document-item uploaded">
+                                            <div class="document-icon">
+                                                <i class="fas fa-file-pdf"></i>
+                                            </div>
+                                            <div class="document-info">
+                                                <h4>Birth Certificate</h4>
+                                                <p>Required for age verification</p>
+                                                <span class="document-status">Uploaded</span>
+                                            </div>
+                                            <div class="document-actions">
+                                                <button class="btn btn-sm btn-outline">Replace</button>
+                                            </div>
+                                        </div>
+
+                                        <div class="document-item uploaded">
+                                            <div class="document-icon">
+                                                <i class="fas fa-file-image"></i>
+                                            </div>
+                                            <div class="document-info">
+                                                <h4>ID Photo</h4>
+                                                <p>Passport-style photo</p>
+                                                <span class="document-status">Uploaded</span>
+                                            </div>
+                                            <div class="document-actions">
+                                                <button class="btn btn-sm btn-outline">Replace</button>
+                                            </div>
+                                        </div>
+
+                                        <div class="document-item pending">
+                                            <div class="document-icon">
+                                                <i class="fas fa-file-medical"></i>
+                                            </div>
+                                            <div class="document-info">
+                                                <h4>Medical Records</h4>
+                                                <p>Vaccination and health information</p>
+                                                <span class="document-status">Pending</span>
+                                            </div>
+                                            <div class="document-actions">
+                                                <button class="btn btn-sm btn-primary">Upload</button>
+                                            </div>
+                                        </div>
+
+                                        <div class="document-item optional">
+                                            <div class="document-icon">
+                                                <i class="fas fa-award"></i>
+                                            </div>
+                                            <div class="document-info">
+                                                <h4>Previous Certificates</h4>
+                                                <p>Academic achievements (Optional)</p>
+                                                <span class="document-status">Optional</span>
+                                            </div>
+                                            <div class="document-actions">
+                                                <button class="btn btn-sm btn-outline">Upload</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="upload-area">
+                                        <div class="upload-content">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <h4>Drag & Drop Files Here</h4>
+                                            <p>or <span class="browse-link">browse</span> to choose files</p>
+                                            <small>Maximum file size: 10MB per file</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-outline prev-section" data-prev="academic">
+                                            <i class="fas fa-arrow-left"></i> Previous
+                                        </button>
+                                        <button type="button" class="btn btn-primary next-section" data-next="review">
+                                            Next: Review <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </section>
+
+                                <!-- Review Section -->
+                                <section id="review-section" class="form-section">
+                                    <div class="section-header">
+                                        <div class="section-icon">
+                                            <i class="fas fa-eye"></i>
+                                        </div>
+                                        <div class="section-title">
+                                            <h3>Review & Submit</h3>
+                                            <p>Verify your information before submitting</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="review-summary">
+                                        <div class="summary-card">
+                                            <h4>Personal Information</h4>
+                                            <div class="summary-content">
+                                                <div class="summary-item">
+                                                    <span class="label">Full Name:</span>
+                                                    <span class="value">Ahmed Ziane</span>
+                                                </div>
+                                                <div class="summary-item">
+                                                    <span class="label">Date of Birth:</span>
+                                                    <span class="value">May 15, 2007</span>
+                                                </div>
+                                                <div class="summary-item">
+                                                    <span class="label">Gender:</span>
+                                                    <span class="value">Male</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="summary-card">
+                                            <h4>Contact Information</h4>
+                                            <div class="summary-content">
+                                                <div class="summary-item">
+                                                    <span class="label">Email:</span>
+                                                    <span class="value">ahmed.ziane@student.zianeschool.com</span>
+                                                </div>
+                                                <div class="summary-item">
+                                                    <span class="label">Phone:</span>
+                                                    <span class="value">+212 6 12 34 56 78</span>
+                                                </div>
+                                                <div class="summary-item">
+                                                    <span class="label">Parent:</span>
+                                                    <span class="value">Mohammed Ziane</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="summary-card">
+                                            <h4>Academic Information</h4>
+                                            <div class="summary-content">
+                                                <div class="summary-item">
+                                                    <span class="label">Grade:</span>
+                                                    <span class="value">10th Grade - Section A</span>
+                                                </div>
+                                                <div class="summary-item">
+                                                    <span class="label">Previous School:</span>
+                                                    <span class="value">Ibn Khaldoun Middle School</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="confirmation-check">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="confirmation">
+                                            <span class="checkmark"></span>
+                                            I confirm that all information provided is accurate and complete
+                                        </label>
+                                    </div>
+
+                                    <div class="form-actions final-actions">
+                                        <button type="button" class="btn btn-outline prev-section" data-prev="documents">
+                                            <i class="fas fa-arrow-left"></i> Back to Documents
+                                        </button>
+                                        <button type="submit" class="btn btn-success" id="submitRegistration">
+                                            <i class="fas fa-paper-plane"></i> Submit Registration
+                                        </button>
+                                    </div>
+                                </section>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other tabs remain the same -->
+                <!-- ... -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="modal-body">
+                <h3>Registration Submitted Successfully!</h3>
+                <p>Your student registration has been received and is being processed. You will receive a confirmation email shortly.</p>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="closeSuccessModal">Continue to Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/student.js"></script>
+    <script src="js/registration.js"></script>
+</body>
+</html>

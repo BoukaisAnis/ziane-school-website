@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Ziane School</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="icon" href="/assets/ziane school (2).jpg" type="image/png">
+    <script src="js/main.js"></script>
+
+</head>
+<body>
+    <!-- Admin Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>Ziane School - Admin Panel</h1>
+                </div>
+                <div class="user-info">
+                    <span id="adminUserName"></span>
+                    <button id="adminLogout" class="btn btn-outline">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-content">
+        <div class="container">
+            <div class="dashboard-nav">
+                <div class="nav-tabs">
+                    <div class="nav-tab active" data-tab="students">Students</div>
+                    <div class="nav-tab" data-tab="teachers">Teachers</div>
+                    <div class="nav-tab" data-tab="courses">Courses</div>
+                    <div class="nav-tab" data-tab="reports">Reports</div>
+                </div>
+            </div>
+
+            <div class="dashboard-main">
+                <!-- Students Tab -->
+                <div id="studentsTab" class="tab-content active">
+                    <div class="tab-header">
+                        <h2>Student Management</h2>
+                        <button id="addStudentBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add New Student
+                        </button>
+                    </div>
+                    
+                    <div class="filters">
+                        <input type="text" id="studentSearch" placeholder="Search students...">
+                        <select id="classFilter">
+                            <option value="">All Classes</option>
+                            <option value="1">Class 1</option>
+                            <option value="2">Class 2</option>
+                            <option value="3">Class 3</option>
+                        </select>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table id="studentsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Class</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody">
+                                <!-- Student data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Teachers Tab -->
+                <div id="teachersTab" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Teacher Management</h2>
+                        <button id="addTeacherBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add New Teacher
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table id="teachersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Subject</th>
+                                    <th>Classes</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teachersTableBody">
+                                <!-- Teacher data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Add Student Modal -->
+                <div id="addStudentModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Add New Student</h3>
+                            <span class="close">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <form id="addStudentForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="studentName">Full Name</label>
+                                        <input type="text" id="studentName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="studentEmail">Email</label>
+                                        <input type="email" id="studentEmail" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="studentClass">Class</label>
+                                        <select id="studentClass" required>
+                                            <option value="">Select Class</option>
+                                            <option value="1">Class 1</option>
+                                            <option value="2">Class 2</option>
+                                            <option value="3">Class 3</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="studentPhone">Phone</label>
+                                        <input type="tel" id="studentPhone">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="studentAddress">Address</label>
+                                    <textarea id="studentAddress" rows="3"></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-outline" id="cancelStudentBtn">Cancel</button>
+                                    <button type="submit" class="btn btn-primary">Add Student</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
